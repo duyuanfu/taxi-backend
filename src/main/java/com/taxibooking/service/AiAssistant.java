@@ -17,5 +17,6 @@ import dev.langchain4j.service.spring.AiServiceWiringMode;
 public interface AiAssistant {
 
     @SystemMessage(fromResource = "system-message.txt")
-    BookingExtractionResult extract(@MemoryId String memoryId, @UserMessage String userInput, @V("currentDate") String currentDate);
+    BookingExtractionResult extract(@MemoryId String memoryId, @UserMessage String userInput,
+                                    @V("currentDate") String currentDate, @V("ragContext") String ragContext);
 }

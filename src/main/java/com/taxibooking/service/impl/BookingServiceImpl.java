@@ -10,6 +10,7 @@ import com.taxibooking.mapper.BookingOrderMapper;
 import com.taxibooking.mapper.UserMapper;
 import com.taxibooking.mapper.VehicleTypeMapper;
 import com.taxibooking.service.AiAssistant;
+import com.taxibooking.service.AirportRagService;
 import com.taxibooking.service.BookingService;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
@@ -32,6 +33,7 @@ public class BookingServiceImpl implements BookingService {
     private final BookingOrderMapper bookingOrderMapper;
     private final UserMapper userMapper;
     private final AiAssistant aiAssistant;
+    private final AirportRagService airportRagService;
 
     @Override
     public List<VehicleType> getVehicleTypes() {
@@ -115,7 +117,12 @@ public class BookingServiceImpl implements BookingService {
         AiFillResponse response = new AiFillResponse();
 
         try {
-            BookingExtractionResult extracted = aiAssistant.extract(request.getMemoryId(), request.getText(), currentDate);
+            // RAG: 从机场知识库检索相关内容
+            String ragContext = airportRagService.searchRelevant(request.getText(), 3);
+            log.info("RAG 检索结果：{}", ragContext);
+
+            BookingExtractionResult extracted = aiAssistant.extract(
+                request.getMemoryId(), request.getText(), currentDate, ragContext);
             log.info("AI 提取结果：{}", extracted);
 
             response.setDeparture(extracted.getDeparture());
