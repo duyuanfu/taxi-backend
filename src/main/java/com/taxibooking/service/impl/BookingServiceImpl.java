@@ -115,7 +115,7 @@ public class BookingServiceImpl implements BookingService {
         AiFillResponse response = new AiFillResponse();
 
         try {
-            BookingExtractionResult extracted = aiAssistant.extract(request.getText(), currentDate);
+            BookingExtractionResult extracted = aiAssistant.extract(request.getMemoryId(), request.getText(), currentDate);
             log.info("AI 提取结果：{}", extracted);
 
             response.setDeparture(extracted.getDeparture());
